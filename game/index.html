@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Study — an escape room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="wrap">
+  <header id="hud">
+    <div id="title-block">
+      <h1>The Clockmaker's Study</h1>
+      <p id="subtitle">One room. Three locks. Midnight is coming.</p>
+    </div>
+    <div id="hud-right">
+      <div class="hud-chip" title="Time in the room"><span class="hud-label">TIME</span><span id="timer">00:00</span></div>
+      <div class="hud-chip" title="Locks opened"><span class="hud-label">LOCKS</span><span id="locks">0 / 3</span></div>
+      <button id="hint-btn" type="button">Hint <span id="hint-count"></span></button>
+      <button id="sound-btn" type="button" aria-label="Toggle sound">♪</button>
+      <button id="restart-btn" type="button">Restart</button>
+    </div>
+  </header>
+
+  <section id="stage" aria-label="The clockmaker's study">
+    <div id="scene"></div>
+    <div id="hotspots"></div>
+    <div id="tooltip" hidden></div>
+    <div id="toast" hidden></div>
+
+    <div id="popup-backdrop" hidden>
+      <div id="popup" role="dialog" aria-modal="true"></div>
+    </div>
+
+    <div id="title-screen">
+      <div class="title-card">
+        <p class="title-kicker">AN ESCAPE ROOM IN ONE FRAME</p>
+        <h2>The Clockmaker's Study</h2>
+        <p class="title-story">Old Tomas wound every clock in the house at midnight — then one night he
+        simply wasn't there. The study door is chained, bolted and keypad-locked from the inside,
+        and you are on the wrong side of it. Everything you need is in this room.
+        The clues are hiding in plain sight.</p>
+        <ul class="title-rules">
+          <li>Click things to examine and use them.</li>
+          <li>Found items land in your satchel below — click one to inspect it.</li>
+          <li>Three locks stand between you and the hallway.</li>
+        </ul>
+        <button id="start-btn" type="button">Step into the study</button>
+      </div>
+    </div>
+
+    <div id="win-screen" hidden>
+      <div class="title-card win-card">
+        <p class="title-kicker">THE DOOR SWINGS OPEN</p>
+        <h2>You escaped the study</h2>
+        <p class="title-story">Cold hallway air, and somewhere downstairs a clock begins to chime —
+        right on time, as if nothing had happened. Whatever Tomas was hiding, it can keep
+        until morning.</p>
+        <div id="win-stats"></div>
+        <button id="again-btn" type="button">Play again</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="bottom">
+    <div id="message" aria-live="polite">The door clicks shut behind you.</div>
+    <div id="inventory-wrap">
+      <span id="inventory-label">SATCHEL</span>
+      <div id="inventory"></div>
+    </div>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
